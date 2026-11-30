@@ -111,9 +111,9 @@ ________________________________________
 
 •	Backend:
 
-    o	PHP (Sessions & Authentication)
+    o	PHP
     
-    o	MySQL (via mysqli prepared statements)
+    o	MySQL
 
 •	Security:
 
