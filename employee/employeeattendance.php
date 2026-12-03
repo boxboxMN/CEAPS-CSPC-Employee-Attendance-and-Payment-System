@@ -1,8 +1,6 @@
 <?php
-// Include the database connection file
-include 'db_connection.php';
-
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    require_once __DIR__ . '/../config/db_conn.php';
     // Assuming you have already connected to the database
     $employee_id = $_POST['employee'];  // Employee's unique ID
     $status = $_POST['status'];  // Time In or Time Out
@@ -18,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     // Prepare the statement
-    if ($stmt = $mysqli->prepare($query)) {
+    if ($stmt = $conn->prepare($query)) {
         if ($status == 'in') {
             $stmt->bind_param('sss', $employee_id, $current_time, $status);
         } else {
@@ -36,8 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmt->close();
     }
 
-    // Close the database connection
-    $mysqli->close();
 }
 ?>
 

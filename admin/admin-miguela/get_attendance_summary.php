@@ -1,5 +1,5 @@
 <?php
-include '../db_conn.php';
+require_once __DIR__ . '/../../config/db_conn.php';
 
 
 $year = isset($_GET['year']) ? intval($_GET['year']) : date('Y');

@@ -5,23 +5,17 @@ if (!isset($_SESSION['username'])) {
     exit();
 }
 $username = $_SESSION['username'];
+require_once __DIR__ . '/../../config/db_conn.php';
 if (isset($_GET['logout'])) {
     session_destroy();
     header("Location: admin_login.php?logout=You have been successfully logged out.");
     exit();
 }
 
-$host = "localhost";
-$dbname = "wage_warriors";
-$dbuser = "root";
-$dbpass = "";
 $successMessage = isset($_GET['success']) ? $_GET['success'] : '';
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $dbuser, $dbpass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-    $stmt = $pdo->query("
+    $stmt = $conn->query("
         SELECT 
             a.id,
             a.employee_id,
@@ -38,7 +32,7 @@ try {
         ORDER BY a.date DESC, a.time_in DESC
     ");
 
-    $attendanceDataRaw = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $attendanceDataRaw = $stmt->fetch_all(MYSQLI_ASSOC);
 
     $attendanceData = [];
     $seenIds = [];
@@ -53,7 +47,7 @@ try {
         }
     }
 
-} catch (PDOException $e) {
+} catch (mysqli_sql_exception $e) {
     die("Database connection failed: " . $e->getMessage());
 }
 ?>
@@ -739,8 +733,8 @@ try {
               <label class="form-label">Employee</label>
               <select class="form-control" name="employee_id" required>
                 <?php
-                $empStmt = $pdo->query("SELECT employee_id, first_name, last_name FROM employees");
-                while ($emp = $empStmt->fetch(PDO::FETCH_ASSOC)) {
+                $empStmt = $conn->query("SELECT employee_id, first_name, last_name FROM employees");
+                while ($emp = $empStmt->fetch_assoc()) {
                     echo '<option value="' . $emp['employee_id'] . '">' . htmlspecialchars($emp['first_name'] . ' ' . $emp['last_name']) . '</option>';
                 }
                 ?>

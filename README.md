@@ -98,6 +98,12 @@ ________________________________________
 • Attendance status is automatically calculated by comparing scheduled and actual time-in
 
 • Payroll and attendance calculations are handled server-side for accuracy
+
+## Database configuration
+
+The application reads `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, and `DB_PORT` in `config/db_conn.php`. Set these variables in the deployment environment (including Vercel project settings). The connection uses MySQLi with `utf8mb4`.
+
+For local development, copy `.env.example` to `.env` and set the values for your local MySQL instance. The local `.env` file is ignored by Git, and already-defined process environment variables take precedence.
 ________________________________________
 🛠️ Technologies Used
 

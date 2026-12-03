@@ -6,7 +6,7 @@ if (!isset($_SESSION['username'])) {
 }
 
 $username = $_SESSION['username'];
-include '../db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 
 
 // Fetch admin details

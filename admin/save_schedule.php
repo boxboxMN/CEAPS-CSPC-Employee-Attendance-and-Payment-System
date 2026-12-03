@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 
 $employee_id = $_POST['employee_id'] ?? '';
 $time_in = date("H:i:s", strtotime($_POST['time_in']));

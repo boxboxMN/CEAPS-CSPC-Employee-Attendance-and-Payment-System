@@ -5,7 +5,7 @@ if (!isset($_SESSION['username'])) {
     exit();
 }
 $username = $_SESSION['username'];
-include '../db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 
 // Fetch admin details
 $sql = "SELECT * FROM admin WHERE username = ?";
@@ -27,20 +27,11 @@ if (isset($_GET['logout'])) {
     exit();
 }
 
-// Database credentials
-$host = "localhost";
-$dbname = "wage_warriors";
-$dbuser = "root";
-$dbpass = "";
 $successMessage = isset($_GET['success']) ? $_GET['success'] : '';
 
 try {
-    // ✅ Establish PDO connection
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname", $dbuser, $dbpass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     // ✅ Query attendance data
-    $stmt = $pdo->query("
+    $stmt = $conn->query("
         SELECT 
             a.id,
             a.employee_id,
@@ -57,7 +48,7 @@ try {
         ORDER BY a.date DESC, a.time_in DESC
     ");
 
-    $attendanceDataRaw = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $attendanceDataRaw = $stmt->fetch_all(MYSQLI_ASSOC);
 
     // ✅ Process data
     $attendanceData = [];
@@ -73,7 +64,7 @@ try {
         }
     }
 
-} catch (PDOException $e) {
+} catch (mysqli_sql_exception $e) {
     die("Database connection failed: " . $e->getMessage());
 }
 ?>
@@ -704,8 +695,8 @@ if ($message) {
         <label for="employee_id"><strong>Employee:</strong></label>
         <select name="employee_id" id="employee_id" required style="width:99%; padding:10px; border:1px solid #ccc; border-radius:6px;">
           <?php
-          $empStmt = $pdo->query("SELECT employee_id, first_name, last_name FROM employees");
-          while ($emp = $empStmt->fetch(PDO::FETCH_ASSOC)) {
+          $empStmt = $conn->query("SELECT employee_id, first_name, last_name FROM employees");
+          while ($emp = $empStmt->fetch_assoc()) {
               echo '<option value="' . $emp['employee_id'] . '">' . htmlspecialchars($emp['first_name'] . ' ' . $emp['last_name']) . '</option>';
           }
           ?>

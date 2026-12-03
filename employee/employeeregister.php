@@ -1,6 +1,6 @@
 <?php
 // Include the database connection file
-include 'db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 session_start();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

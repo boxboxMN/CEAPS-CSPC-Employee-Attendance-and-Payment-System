@@ -9,36 +9,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $time_in = date("H:i:s", strtotime($_POST['time_in']));
     $time_out = date("H:i:s", strtotime($_POST['time_out']));
 
-    // DB config
-    $host = "localhost";
-    $dbname = "wage_warriors";
-    $dbuser = "root";
-    $dbpass = "";
-
     try {
-        $pdo = new PDO("mysql:host=$host;dbname=$dbname", $dbuser, $dbpass);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
+        require_once __DIR__ . '/../config/db_conn.php';
         // Prepare and execute update
-        $stmt = $pdo->prepare("
+        $stmt = $conn->prepare("
             UPDATE attendance 
-            SET time_in = :time_in,
-                time_out = :time_out,
-                status = :status
-            WHERE id = :id
+            SET time_in = ?,
+                time_out = ?,
+                status = ?
+            WHERE id = ?
         ");
-        $stmt->execute([
-            ':time_in' => $time_in,
-            ':time_out' => $time_out,
-            ':status' => $status,
-            ':id' => $id
-        ]);
+        $stmt->bind_param("ssss", $time_in, $time_out, $status, $id);
+        $stmt->execute();
 
         // Redirect back to attendance page with success message
         header("Location: attendance.php?edit=success");
 exit();
 
-    } catch (PDOException $e) {
+    } catch (mysqli_sql_exception $e) {
         die("Error updating record: " . $e->getMessage());
     }
 } else {

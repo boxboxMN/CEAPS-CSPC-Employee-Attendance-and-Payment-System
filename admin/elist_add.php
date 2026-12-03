@@ -1,5 +1,5 @@
 <?php
-include '../db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 
 // Only proceed if form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

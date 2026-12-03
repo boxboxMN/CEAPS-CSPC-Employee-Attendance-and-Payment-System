@@ -5,7 +5,7 @@ if (!isset($_SESSION['username'])) {
     exit();
 }
 
-include '../db_conn.php'; // Include DB connection
+require_once __DIR__ . '/../config/db_conn.php'; // Include DB connection
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $role = trim($_POST['role']);

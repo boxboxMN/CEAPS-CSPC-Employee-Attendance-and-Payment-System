@@ -8,7 +8,7 @@ if (!isset($_SESSION['username'])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    include 'db_conn.php';
+    require_once __DIR__ . '/../../config/db_conn.php';
 
     $title = trim($_POST['title']);
     $rate = floatval($_POST['rate']);

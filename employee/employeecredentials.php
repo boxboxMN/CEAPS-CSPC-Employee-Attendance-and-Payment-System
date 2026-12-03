@@ -1,7 +1,7 @@
 <?php
 // Start the session at the top of the page
 session_start();
-include 'db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 
 // Check if the employee_id is set in the session
 if (isset($_SESSION['employee_id'])) {

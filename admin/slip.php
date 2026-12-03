@@ -1,5 +1,5 @@
 <?php
-require_once 'db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 session_start();
 if (!isset($_SESSION['username'])) {
     header("Location: admin_login.php");
@@ -8,9 +8,9 @@ if (!isset($_SESSION['username'])) {
 // Fetch data from the view
 $payrollData = [];
 try {
-    $stmt = $pdo->query("SELECT * FROM payroll_view");
-    $payrollData = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
+    $result = $conn->query("SELECT * FROM payroll_view");
+    $payrollData = $result->fetch_all(MYSQLI_ASSOC);
+} catch (mysqli_sql_exception $e) {
     echo "Error fetching payroll data: " . $e->getMessage();
 }
 

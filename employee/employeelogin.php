@@ -1,7 +1,7 @@
 <?php
 session_start();
 include 'timezone.php';
-include 'db_conn.php';
+require_once __DIR__ . '/../config/db_conn.php';
 
 $current_time = date('Y-m-d h:i A');
 $current_date = date('Y-m-d');

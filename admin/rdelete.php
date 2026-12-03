@@ -1,5 +1,5 @@
 <?php
-include '../db_conn.php'; // Adjust path if needed
+require_once __DIR__ . '/../config/db_conn.php'; // Adjust path if needed
 
 if (isset($_GET['role_id'])) {
     $role_id = intval($_GET['role_id']);

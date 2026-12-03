@@ -6,7 +6,7 @@ if (!isset($_SESSION['username'])) {
 }
 
 // Database connection
-include 'db_conn.php';
+require_once __DIR__ . '/../../config/db_conn.php';
 
 // Check if payslip data exists in session
 if (!isset($_SESSION['payslip_data'])) {
