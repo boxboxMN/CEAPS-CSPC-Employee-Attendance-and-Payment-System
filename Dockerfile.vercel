@@ -1,19 +1,19 @@
 
 FROM dunglas/frankenphp:1-php8.3
 
-# Install PHP extensions required by CEAPS
+# Install PHP extensions needed for MySQL
 RUN install-php-extensions mysqli pdo_mysql
 
-# Set application directory
+# Set the project directory
 WORKDIR /app
 
-# Copy the CEAPS project files
+# Copy all project files into the container
 COPY . /app
 
-# Use the project root as the website directory
+# Use the custom web server configuration
 COPY Caddyfile /etc/caddy/Caddyfile
 
-# Vercel's default container HTTP port
+# Vercel uses port 80 by default
 EXPOSE 80
 
 # Start the PHP web server
